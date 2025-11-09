@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+
+/* basic sizing */
+html, body, #__next { height: 100%; }
+
+/* MARQUEE animation */
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+.animate-marquee { display:inline-block; animation: marquee 14s linear infinite; }
+
+/* Drawer slideIn */
+@keyframes slideIn {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.animate-slideIn { animation: slideIn .22s ease-out forwards; }
+
+/* fade in */
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+.animate-fadeIn { animation: fadeIn .18s ease-in forwards; }
+
+/* navy theme toggles — when html has .navy */
+html.navy body { background: #001f3f; color: #fff; }
+html.navy input { background: #012955; color: #fff; border-color: #3b82f6; }
+html.navy .bg-white { background-color: #012955 !important; color: #fff !important; }
+html.navy .text-gray-800 { color: #e5e7eb !important; }
+
+/* small helper for hover dropdown visibility */
+.group:hover .group-hover\:opacity-100 { opacity: 1; }
+
+/* ensure main content visible under fixed headers */
+
+/* Hide scrollbars for horizontal category strip */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+}
+
+/* Note: 'scrollbar-width' is unsupported on some browsers; -ms-overflow-style and the webkit rule above provide cross-browser hiding where possible. */
+
